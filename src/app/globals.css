@@ -1,0 +1,102 @@
+/* ===== Theme tokens — light (default) ===== */
+:root {
+    --font-family: var(--font-rubik), "DM Sans", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* page */
+    --color-bg-body:
+        radial-gradient(circle at 20% 10%, #ffe29a, transparent 30%),
+        radial-gradient(circle at 80% 10%, #b8e8ff, transparent 30%),
+        #f4f5fb;
+    --color-bg-page: #f4f5fb;
+    --color-text: #20232a;
+
+    /* navbar */
+    --color-topbar-bg: transparent;
+    --color-topbar-scrolled: #f4f5fb;
+    --color-topbar-border: rgba(0, 0, 0, 0.06);
+    --color-topbar-shadow: rgba(0, 0, 0, 0.06);
+
+    /* toggle */
+    --color-toggle-bg: rgba(255, 255, 255, 0.24);
+    --color-toggle-border: rgba(255, 255, 255, 0.3);
+    --color-toggle-hover: rgba(255, 255, 255, 0.34);
+    --color-toggle-icon: #20232a;
+
+    /* pokemon cards */
+    --color-card: linear-gradient(145deg, #ffffff, #f4f4f8);
+    --color-card-shadow: rgba(0, 0, 0, 0.12);
+    --color-card-hover-shadow: rgba(0, 0, 0, 0.18);
+    --color-pokemon-number: rgba(0, 0, 0, 0.35);
+    --color-pokemon-name: #252525;
+    --color-stat-label: #555;
+    --color-stat-value: #252525;
+    --color-stat-track: #e6e8f0;
+    --color-measure-bg: #eef1f8;
+    --color-measure-text: #777;
+    --color-measure-strong: #252525;
+}
+
+/* ===== Theme tokens — dark (night blue) ===== */
+html.dark {
+    --color-bg-body:
+        radial-gradient(circle at 20% 10%, #1b3a5f, transparent 35%),
+        radial-gradient(circle at 80% 10%, #122b47, transparent 35%),
+        #0d0f1a;
+    --color-bg-page: #0d0f1a;
+    --color-text: #e4e7ee;
+
+    --color-topbar-scrolled: #0d0f1a;
+    --color-topbar-border: rgba(255, 255, 255, 0.1);
+    --color-topbar-shadow: rgba(0, 0, 0, 0.45);
+
+    --color-toggle-bg: rgba(255, 255, 255, 0.1);
+    --color-toggle-border: rgba(255, 255, 255, 0.18);
+    --color-toggle-hover: rgba(255, 255, 255, 0.16);
+    --color-toggle-icon: #e4e7ee;
+
+    --color-card: linear-gradient(145deg, #1a1c2b, #161827);
+    --color-card-shadow: rgba(0, 0, 0, 0.45);
+    --color-card-hover-shadow: rgba(0, 0, 0, 0.55);
+    --color-pokemon-number: rgba(255, 255, 255, 0.45);
+    --color-pokemon-name: #e4e7ee;
+    --color-stat-label: #b2b8cc;
+    --color-stat-value: #dee1ea;
+    --color-stat-track: #2c3142;
+    --color-measure-bg: #1f2439;
+    --color-measure-text: #a9b3cf;
+    --color-measure-strong: #dee1ea;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: var(--font-family);
+
+    background: var(--color-bg-body);
+    color: var(--color-text);
+}
+
+main {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+}
+
+h1 {
+    margin: 0;
+
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 800;
+
+    color: var(--color-text);
+}
