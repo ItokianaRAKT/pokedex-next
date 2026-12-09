@@ -1,0 +1,446 @@
+.pokemon-grid {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+
+    gap: 30px;
+}
+
+.flip-card {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    padding: 0;
+
+    background: none;
+
+    cursor: pointer;
+
+    perspective: 1200px;
+
+    outline: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.25s ease;
+}
+
+.flip-card:focus-visible {
+    outline: 3px solid rgba(91, 124, 250, 0.6);
+    outline-offset: 3px;
+
+    border-radius: 24px;
+}
+
+.flip-card:not(.flipped):hover {
+    transform: translateY(-8px);
+}
+
+.flip-card-inner {
+    position: relative;
+
+    width: 100%;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.6s ease;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border-radius: 24px;
+
+    background: var(--color-card);
+
+    box-shadow:
+        0 12px 30px var(--color-card-shadow);
+
+    overflow: hidden;
+
+    transition: box-shadow 0.25s ease;
+}
+
+.flip-card:not(.flipped):hover .card-front {
+    box-shadow:
+        0 20px 40px var(--color-card-hover-shadow);
+}
+
+.card-front {
+    position: relative;
+
+    padding: 18px;
+
+    border: 2px solid color-mix(in srgb, var(--type1) 25%, white);
+}
+
+.card-back {
+    position: absolute;
+
+    inset: 0;
+
+    padding: 18px;
+
+    transform: rotateY(180deg);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.pokemon-number {
+    position: absolute;
+
+    top: 30px;
+    right: 30px;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+
+    color: var(--color-pokemon-number);
+}
+
+.pokemon-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    margin-bottom: 12px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--type1) 40%, white),
+        var(--type1)
+    );
+
+    border: 2px solid color-mix(in srgb, var(--type1) 85%, white);
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.pokemon-image img {
+    width: min(80%, 190px);
+    height: auto;
+
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.flip-card:not(.flipped):hover .pokemon-image img {
+    transform: scale(1.12);
+}
+
+.pokemon-info {
+    text-align: center;
+}
+
+.pokemon-info h2 {
+    margin: 10px 0 12px;
+
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 800;
+
+    text-transform: capitalize;
+
+    color: var(--color-pokemon-name);
+
+    overflow-wrap: anywhere;
+}
+
+.pokemon-types {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.type {
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    text-transform: capitalize;
+
+    color: white;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.back-name {
+    margin: 0 0 14px;
+
+    font-size: 1.1rem;
+    font-weight: 800;
+
+    text-transform: capitalize;
+
+    color: var(--color-pokemon-name);
+
+    text-align: center;
+}
+
+.back-stats {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 9px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    width: 62px;
+
+    flex-shrink: 0;
+
+    text-align: right;
+
+    text-transform: capitalize;
+
+    color: var(--color-stat-label);
+}
+
+.stat-bar {
+    flex: 1;
+
+    height: 8px;
+
+    border-radius: 999px;
+
+    background: var(--color-stat-track);
+
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+
+    width: 0;
+
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, var(--stat-light), var(--stat-dark));
+
+    transition: width 0.6s ease 0.15s;
+}
+
+.stat-value {
+    width: 28px;
+
+    flex-shrink: 0;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: right;
+
+    color: var(--color-stat-value);
+}
+
+.back-measures {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.measure {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 9px 10px;
+
+    border-radius: 14px;
+
+    background: var(--color-measure-bg);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.05em;
+
+    color: var(--color-measure-text);
+}
+
+.measure strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+
+    text-transform: none;
+
+    letter-spacing: 0;
+
+    color: var(--color-measure-strong);
+}
+
+.type-grass {
+    background: #63bc5a;
+}
+
+.type-poison {
+    background: #ab6ac8;
+}
+
+.type-fire {
+    background: #ff9d55;
+}
+
+.type-water {
+    background: #5090d6;
+}
+
+.type-electric {
+    background: #f4d23c;
+    color: #3b3200;
+}
+
+.type-ice {
+    background: #73cec0;
+}
+
+.type-fighting {
+    background: #ce416b;
+}
+
+.type-ground {
+    background: #d97845;
+}
+
+.type-flying {
+    background: #89aae3;
+}
+
+.type-psychic {
+    background: #fa7179;
+}
+
+.type-bug {
+    background: #91c12f;
+}
+
+.type-rock {
+    background: #c5b78c;
+}
+
+.type-ghost {
+    background: #5269ad;
+}
+
+.type-dragon {
+    background: #0a6dc4;
+}
+
+.type-dark {
+    background: #5a5366;
+}
+
+.type-steel {
+    background: #5a8ea2;
+}
+
+.type-fairy {
+    background: #ec8fe6;
+}
+
+.type-normal {
+    background: #919aa2;
+}
+
+@media (max-width: 700px) {
+    .pokemon-grid {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pokemon-grid {
+        padding: 15px;
+        gap: 18px;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 14px;
+
+        border-radius: 20px;
+    }
+
+    .pokemon-image {
+        border-radius: 16px;
+    }
+
+    .pokemon-number {
+        top: 13px;
+        right: 15px;
+
+        font-size: 0.75rem;
+    }
+
+    .type {
+        padding: 5px 11px;
+        font-size: 0.7rem;
+    }
+
+    .stat-row {
+        gap: 6px;
+    }
+
+    .stat-label {
+        width: 56px;
+    }
+}
