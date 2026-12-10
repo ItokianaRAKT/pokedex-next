@@ -27,6 +27,57 @@
     box-shadow: 0 2px 10px var(--color-topbar-shadow);
 }
 
+.theme-toggle {
+    position: absolute;
+    top: clamp(16px, 3vw, 20px);
+    right: clamp(20px, 4vw, 50px);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border: 1px solid var(--color-toggle-border);
+    border-radius: 999px;
+
+    background: var(--color-toggle-bg);
+    color: var(--color-toggle-icon);
+
+    cursor: pointer;
+
+    transition: background 0.25s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--color-toggle-hover);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid rgba(91, 124, 250, 0.6);
+    outline-offset: 3px;
+}
+
+/* Both icons are rendered so the server and client markup match; CSS picks one. */
+.icon-sun {
+    display: none;
+}
+
+.icon-moon {
+    display: block;
+}
+
+html.dark .icon-sun {
+    display: block;
+}
+
+html.dark .icon-moon {
+    display: none;
+}
+
 @media (max-width: 480px) {
     .topbar {
         padding: 18px clamp(16px, 4vw, 24px) 10px;

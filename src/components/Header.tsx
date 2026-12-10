@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import "@/styles/header.css";
 
 export default function Header() {
@@ -18,6 +19,7 @@ export default function Header() {
   return (
     <header className={`topbar${scrolled ? " scrolled" : ""}`}>
       <h1>Pokedex</h1>
+      <ThemeToggle />
     </header>
   );
 }
