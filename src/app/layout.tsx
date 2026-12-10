@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Rubik } from "next/font/google";
+import Header from "@/components/Header";
 import "./globals.css";
 
 const rubik = Rubik({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={rubik.variable}>
+        <Header />
         {children}
       </body>
     </html>
