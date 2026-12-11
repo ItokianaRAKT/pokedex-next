@@ -1,0 +1,38 @@
+.error-state {
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+}
+
+.error-state p {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-pokemon-name);
+}
+
+.error-state button {
+    padding: 10px 22px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: #ee1515;
+    color: white;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.error-state button:hover {
+    background: #c40f0f;
+}
+
+.error-state button:focus-visible {
+    outline: 2px solid rgba(91, 124, 250, 0.6);
+    outline-offset: 3px;
+}
