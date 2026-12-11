@@ -1,34 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pokedex — Next.js
 
-## Getting Started
+A Pokédex built with the Next.js App Router, rebuilt from an earlier React + Vite
+version as a school project.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Cache Components)
+- React 19
+- TypeScript
+- Plain CSS with theme tokens
+- [PokeAPI](https://pokeapi.co/) for the data
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts:
 
-## Learn More
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 100 Pokémon fetched server-side from PokeAPI and cached with `use cache`
+- Responsive card grid
+- Flip cards showing base stats, height and weight
+- Light and dark theme, persisted in `localStorage` and applied before hydration
+- Sticky header with a blur once the page is scrolled
+- Loading and error states handled by the App Router
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    layout.tsx        root layout, fonts, metadata and theme bootstrap
+    page.tsx          home page, renders the Pokémon grid
+    loading.tsx       loading UI
+    error.tsx         error boundary
+    globals.css       theme tokens and base styles
+  components/
+    Header.tsx        sticky header
+    ThemeToggle.tsx   light/dark toggle
+    PokemonCard.tsx   flip card
+    Loader.tsx
+    icons/
+  lib/
+    pokemon.ts        PokeAPI client, types and caching
+  styles/
+    header.css
+    pokemon-card.css
+    loader.css
+    error.css
+```
