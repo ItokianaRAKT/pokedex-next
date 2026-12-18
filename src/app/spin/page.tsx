@@ -5,7 +5,7 @@ export default async function SpinPage() {
   const pokemons = await getPokemons();
 
   return (
-    <main>
+    <main className="spin-main">
       <SpinGame pokemons={pokemons} />
     </main>
   );
