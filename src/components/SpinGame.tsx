@@ -19,7 +19,8 @@ export default function SpinGame({ pokemons }: { pokemons: Pokemon[] }) {
     if (phase === "spinning" || pokemons.length === 0) return;
 
     const pokemon = pokemons[Math.floor(Math.random() * pokemons.length)];
-    const target = rotation + 5 * 360 + Math.floor(Math.random() * 360);
+    const target =
+      rotation + (5 + Math.floor(Math.random() * 4)) * 360;
 
     setPhase("spinning");
     setResult(null);
