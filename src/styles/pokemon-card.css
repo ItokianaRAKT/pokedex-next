@@ -28,6 +28,8 @@
 
     cursor: pointer;
 
+    container-type: inline-size;
+
     perspective: 1200px;
 
     outline: none;
@@ -357,6 +359,68 @@
 
 .type-flying {
     background: #89aae3;
+}
+
+@container (max-width: 220px) {
+    .card-front,
+    .card-back {
+        padding: 12px;
+    }
+
+    .pokemon-number {
+        top: 18px;
+        right: 18px;
+
+        font-size: 0.72rem;
+    }
+
+    .pokemon-info h2 {
+        margin: 6px 0 8px;
+
+        font-size: 1.05rem;
+    }
+
+    .type {
+        padding: 4px 10px;
+
+        font-size: 0.65rem;
+    }
+
+    .back-name {
+        margin-bottom: 8px;
+
+        font-size: 0.9rem;
+    }
+
+    .back-stats {
+        gap: 6px;
+    }
+
+    .stat-label {
+        width: 44px;
+
+        font-size: 0.64rem;
+    }
+
+    .stat-value {
+        width: 22px;
+    }
+
+    .back-measures {
+        gap: 8px;
+
+        margin-top: 10px;
+    }
+
+    .measure {
+        padding: 6px;
+
+        font-size: 0.6rem;
+    }
+
+    .measure strong {
+        font-size: 0.8rem;
+    }
 }
 
 .type-psychic {
