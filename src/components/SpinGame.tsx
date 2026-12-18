@@ -75,7 +75,6 @@ export default function SpinGame({ pokemons }: { pokemons: Pokemon[] }) {
           <div className="spin-card">
             <PokemonCard pokemon={result} />
           </div>
-          <p>Cliquez sur la carte pour voir ses statistiques.</p>
         </div>
       )}
     </div>
