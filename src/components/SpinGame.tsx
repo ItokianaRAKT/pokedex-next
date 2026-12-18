@@ -70,14 +70,16 @@ export default function SpinGame({ pokemons }: { pokemons: Pokemon[] }) {
         )}
       </div>
 
-      {phase === "result" && result && (
-        <div className="spin-result" aria-live="polite">
-          <h2>Vous avez obtenu {result.name} !</h2>
-          <div className="spin-card">
-            <PokemonCard pokemon={result} />
-          </div>
-        </div>
-      )}
+      <div className="spin-result" aria-live="polite">
+        {phase === "result" && result && (
+          <>
+            <h2>Vous avez obtenu {result.name} !</h2>
+            <div className="spin-card">
+              <PokemonCard pokemon={result} />
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
