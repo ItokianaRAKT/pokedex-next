@@ -57,7 +57,7 @@
 }
 
 .search-input::placeholder {
-    color: var(--color-pokemon-number);
+    color: var(--color-stat-label);
 }
 
 .search-input:focus-visible {
@@ -141,25 +141,38 @@ html.dark .icon-moon {
     display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .topbar {
-        padding: 18px clamp(16px, 4vw, 24px) 10px;
-    }
-}
+        flex-direction: column;
 
-@media (max-width: 480px) {
+        gap: 12px;
+
+        padding: 16px clamp(16px, 4vw, 24px) 12px;
+    }
+
     .topbar-actions {
         position: static;
 
         width: 100%;
+        max-width: 420px;
 
         justify-content: center;
-
-        margin-top: 12px;
     }
 
     .search-input {
         flex: 1;
+
+        min-width: 0;
         width: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .search-input {
+        padding: 10px 12px;
     }
 }

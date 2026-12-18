@@ -2,6 +2,9 @@
 :root {
     --font-family: var(--font-rubik), "DM Sans", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
+    /* measured at runtime by the header so full-height pages can subtract it */
+    --header-height: 84px;
+
     /* page */
     --color-bg-body:
         radial-gradient(circle at 20% 10%, #ffe29a, transparent 30%),
@@ -69,6 +72,21 @@ html.dark {
 
 * {
     box-sizing: border-box;
+}
+
+button,
+.spin-link,
+.flip-card {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+    button,
+    .spin-link {
+        min-width: 44px;
+        min-height: 44px;
+    }
 }
 
 body {

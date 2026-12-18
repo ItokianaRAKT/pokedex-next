@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import SpinIcon from "./icons/SpinIcon";
 import { useSearch } from "./SearchContext";
@@ -9,6 +9,7 @@ import "@/styles/header.css";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const { query, setQuery } = useSearch();
 
   useEffect(() => {
@@ -20,14 +21,31 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateHeight = () => {
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${header.offsetHeight}px`,
+      );
+    };
+
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className={`topbar${scrolled ? " scrolled" : ""}`}>
+    <header ref={headerRef} className={`topbar${scrolled ? " scrolled" : ""}`}>
       <h1>Pokedex</h1>
       <div className="topbar-actions">
         <input
           type="search"
           className="search-input"
-          placeholder="Rechercher un Pokémon..."
+          placeholder="Rechercher…"
           aria-label="Rechercher un Pokémon"
           value={query}
           onChange={(event) => setQuery(event.target.value)}

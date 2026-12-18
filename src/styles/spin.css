@@ -1,13 +1,15 @@
 .spin-main {
     min-height: 0;
-    height: calc(100vh - 84px);
-    height: calc(100dvh - 84px);
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
 }
 
 .spin-page {
     --wheel-size: min(260px, 24vh, 80vw);
+    --wheel-size: min(260px, 24dvh, 80vw);
     --actions-height: 44px;
     --result-height: min(450px, 46vh, 128vw);
+    --result-height: min(450px, 46dvh, 128vw);
 
     display: flex;
     flex-direction: column;
@@ -36,6 +38,8 @@
 
 .spin-wheel {
     position: relative;
+
+    container-type: inline-size;
 
     display: flex;
     align-items: center;
@@ -88,6 +92,7 @@
     background: #f8f8f8;
 
     font-size: clamp(0.9rem, 4vw, 1.25rem);
+    font-size: clamp(0.65rem, 7cqw, 1.25rem);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
@@ -129,7 +134,7 @@
     border: none;
     border-radius: 999px;
 
-    background: #ee1515;
+    background: #dc1212;
     color: white;
 
     font-family: inherit;
@@ -145,7 +150,7 @@
 
 .spin-button:hover:not(:disabled),
 .spin-exit:hover {
-    background: #c40f0f;
+    background: #b80e0e;
     transform: translateY(-2px);
 }
 
@@ -171,6 +176,7 @@
 
 .spin-result {
     --spin-card-width: min(300px, 30vh, 90vw);
+    --spin-card-width: min(300px, 30dvh, 90vw);
 
     display: flex;
     flex-direction: column;
@@ -208,23 +214,13 @@
     width: var(--spin-card-width);
 }
 
-@media (max-width: 600px) {
-    .spin-main {
-        height: calc(100vh - 64px);
-        height: calc(100dvh - 64px);
-    }
-}
-
 @media (max-width: 480px) {
-    .spin-main {
-        height: calc(100vh - 116px);
-        height: calc(100dvh - 116px);
-    }
-
     .spin-page {
         --wheel-size: min(200px, 22vh, 80vw);
+        --wheel-size: min(200px, 22dvh, 80vw);
         --actions-height: 40px;
         --result-height: min(380px, 48vh, 128vw);
+        --result-height: min(380px, 48dvh, 128vw);
 
         padding: 10px 16px;
         gap: 8px;
@@ -232,14 +228,17 @@
 
     .spin-result {
         --spin-card-width: min(240px, 28vh, 90vw);
+        --spin-card-width: min(240px, 28dvh, 90vw);
     }
 }
 
 @media (max-height: 650px) {
     .spin-page {
         --wheel-size: min(180px, 20vh, 80vw);
+        --wheel-size: min(180px, 20dvh, 80vw);
         --actions-height: 34px;
         --result-height: min(300px, 48vh, 128vw);
+        --result-height: min(300px, 48dvh, 128vw);
 
         padding: 8px 16px;
         gap: 6px;
@@ -247,11 +246,46 @@
 
     .spin-result {
         --spin-card-width: min(220px, 26vh, 90vw);
+        --spin-card-width: min(220px, 26dvh, 90vw);
     }
 
     .spin-button,
     .spin-exit {
         padding: 10px 18px;
         font-size: 0.9rem;
+    }
+}
+
+@media (max-height: 600px) and (min-width: 700px) {
+    .spin-page {
+        --wheel-size: min(220px, 50dvh, 28vw);
+        --result-height: min(320px, 78dvh);
+
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(240px, 320px);
+        grid-template-rows: auto 1fr;
+
+        align-items: center;
+
+        column-gap: clamp(16px, 4vw, 48px);
+    }
+
+    .spin-wheel-area {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .spin-actions {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .spin-result {
+        --spin-card-width: min(240px, 46dvh, 28vw);
+
+        grid-column: 2;
+        grid-row: 1 / 3;
+
+        height: 100%;
     }
 }
