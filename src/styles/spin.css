@@ -35,6 +35,8 @@
 }
 
 .spin-wheel {
+    position: relative;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,6 +47,16 @@
     border: 12px solid #ee1515;
     border-radius: 50%;
 
+    box-shadow: 0 16px 40px var(--color-card-shadow);
+}
+
+.spin-wheel-face {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
     background:
         repeating-conic-gradient(
             from 0deg,
@@ -52,16 +64,17 @@
             #d8d8d8 18deg 36deg
         );
 
-    box-shadow: 0 16px 40px var(--color-card-shadow);
-
     transform: rotate(var(--rotation));
 }
 
-.spin-wheel.spinning {
+.spin-wheel.spinning .spin-wheel-face {
     transition: transform 2.4s cubic-bezier(0.12, 0.7, 0.12, 1);
 }
 
 .spin-pokemon {
+    position: relative;
+    z-index: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;

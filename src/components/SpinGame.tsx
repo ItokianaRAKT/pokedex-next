@@ -40,6 +40,7 @@ export default function SpinGame({ pokemons }: { pokemons: Pokemon[] }) {
           style={{ "--rotation": `${rotation}deg` } as CSSProperties}
           aria-hidden="true"
         >
+          <div className="spin-wheel-face" />
           <div className="spin-pokemon">
             {result ? `N°${String(result.id).padStart(3, "0")}` : "?"}
           </div>
